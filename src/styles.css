@@ -1,0 +1,64 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./styles/app.css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Segoe UI", "Arial", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--primary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+}
+:root {
+  --radius: 8px;
+  --background: oklch(0.975 0.004 155);
+  --foreground: oklch(0.26 0.012 155);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.43 0.075 158);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0.022 156);
+  --muted: oklch(0.956 0.004 155);
+  --muted-foreground: oklch(0.53 0.012 155);
+  --border: oklch(0.89 0.008 155);
+  --destructive: oklch(0.52 0.16 24);
+  --low-stock-background: oklch(0.968 0.015 23);
+  --low-stock-border: oklch(0.865 0.05 23);
+  --warning: oklch(0.62 0.15 70);
+  --overlay: oklch(0.2 0.01 155 / 0.4);
+  --card-shadow: 0 4px 20px oklch(0.22 0.03 155 / 0.055);
+  --dialog-shadow: 0 20px 70px oklch(0.2 0 0 / 0.15);
+}
+@layer base {
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+}
