@@ -6,7 +6,7 @@ async function main() {
   const db = createDatabase();
   try {
     await seedDatabase(db, defineModels(db));
-    console.log("Стартовые данные загружены");
+    console.log("стартовые данные загружены");
   } finally {
     await db.close();
   }

@@ -6,14 +6,8 @@ export class ApiError extends Error {
 }
 
 export function positiveInteger(value, name) {
-  if (
-    typeof value !== "number" ||
-    !Number.isSafeInteger(value) ||
-    value < 1 ||
-    value > 2147483647
-  ) {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1 || value > 2147483647)
     throw new ApiError(400, `${name}: требуется положительное целое число`);
-  }
   return value;
 }
 
@@ -43,5 +37,5 @@ export function priceWithDiscount(price, hasRecentOrder) {
 
 export function authorizeOrder(user, order) {
   if (user.role === "client" && user.id !== order.userId)
-    throw new ApiError(403, "Нет доступа к этому заказу");
+    throw new ApiError(403, "нет доступа к этому заказу");
 }

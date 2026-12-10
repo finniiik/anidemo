@@ -5,11 +5,11 @@ import { createApp } from "./app.js";
 async function main() {
   const db = createDatabase();
   const models = defineModels(db);
-  const port = Number(process.env.PORT || 3001);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Некорректный PORT");
+  const port = Number(process.env.PORT || 5000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("некорректный порт");
   await db.authenticate();
   const server = createApp(db, models).listen(port, () =>
-    console.log(`API: http://localhost:${port}`),
+    console.log(`api: http://localhost:${port}`),
   );
   server.on("error", async (error) => {
     console.error(error.message);

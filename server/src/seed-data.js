@@ -54,11 +54,10 @@ export async function seedDatabase(db, { Category, User, Product, Order }) {
           transaction,
         });
     }
-    for (const table of ["Categories", "Users", "Products", "Orders"]) {
+    for (const table of ["Categories", "Users", "Products", "Orders"])
       await db.query(
         `SELECT setval(pg_get_serial_sequence('"${table}"', 'id'), COALESCE(MAX(id), 1), MAX(id) IS NOT NULL) FROM "${table}"`,
         { transaction },
       );
-    }
   });
 }

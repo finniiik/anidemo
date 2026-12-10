@@ -238,16 +238,14 @@ export function createApp(db, models, clock = () => new Date()) {
             ? 413
             : 500;
     if (status === 500) console.error(error);
-    res
-      .status(status)
-      .json({
-        error:
-          status === 500
-            ? "Внутренняя ошибка сервера"
-            : error.type === "entity.parse.failed"
-              ? "Некорректный JSON"
-              : error.message,
-      });
+    res.status(status).json({
+      error:
+        status === 500
+          ? "Внутренняя ошибка сервера"
+          : error.type === "entity.parse.failed"
+            ? "Некорректный JSON"
+            : error.message,
+    });
   });
   return app;
 }

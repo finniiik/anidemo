@@ -7,7 +7,7 @@ dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)), quiet:
 export function createDatabase() {
   const { DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT } = process.env;
   if (!DB_NAME || !DB_USER || !DB_HOST)
-    throw new Error("Заполните DB_NAME, DB_USER и DB_HOST в server/.env");
+    throw new Error("заполните DB_NAME, DB_USER и DB_HOST в server/.env");
   return new Sequelize(DB_NAME, DB_USER, DB_PASSWORD || "", {
     dialect: "postgres",
     host: DB_HOST,
